@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 245, 245, 247;
+  --background-rgb: 11, 11, 18;
+  --gold: #FED66D;
+  --purple: #AD19D1;
+  --aqua: #5CFBF7;
+}
+
+@layer base {
+  :root {
+    --background: 11 11 18;
+    --foreground: 245 245 247;
+    --card: 20 20 28;
+    --card-foreground: 245 245 247;
+    --popover: 20 20 28;
+    --popover-foreground: 245 245 247;
+    --primary: 254 214 109;
+    --primary-foreground: 11 11 18;
+    --secondary: 173 25 209;
+    --secondary-foreground: 245 245 247;
+    --muted: 30 30 38;
+    --muted-foreground: 156 163 175;
+    --accent: 92 251 247;
+    --accent-foreground: 11 11 18;
+    --destructive: 239 68 68;
+    --destructive-foreground: 245 245 247;
+    --border: 39 39 42;
+    --input: 39 39 42;
+    --ring: 254 214 109;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#0B0B12] text-[#F5F5F7] font-sans;
+  }
+  
+  .font-serif {
+    font-family: var(--font-playfair), serif;
+  }
+  
+  .font-sans {
+    font-family: var(--font-inter), sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-[#FED66D] to-[#F59E0B] text-[#0B0B12] px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-[#FED66D]/25 hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-[#5CFBF7] text-[#5CFBF7] px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:bg-[#5CFBF7] hover:text-[#0B0B12] hover:shadow-lg hover:shadow-[#5CFBF7]/25;
+  }
+  
+  .alchemy-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .alchemy-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-[#FED66D]/10 to-transparent translate-x-[-100%] transition-transform duration-1000;
+  }
+  
+  .alchemy-glow:hover::before {
+    @apply translate-x-[100%];
+  }
+  
+  .mystical-bg {
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(254, 214, 109, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(173, 25, 209, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(92, 251, 247, 0.03) 0%, transparent 50%);
+  }
+  
+  .energy-line {
+    background: linear-gradient(90deg, transparent, rgba(254, 214, 109, 0.3), transparent);
+    height: 1px;
+  }
+}
+
+/* Alchemy symbols */
+.alchemy-symbol {
+  opacity: 0.05;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  @apply outline-2 outline-[#FED66D] outline-offset-2;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[#0B0B12];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[#FED66D]/20 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#FED66D]/30;
+}
